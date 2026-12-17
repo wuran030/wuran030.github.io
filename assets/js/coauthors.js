@@ -238,8 +238,6 @@ const updateNetwork = (() => {
       drawPerson(n, i);
     });
     for (const n of nodes) drawEdge(center, n, n.count);
-    frame.querySelector('#network-counts').textContent =
-      nodes.length + (nodes.length === 1 ? ' coauthor' : ' coauthors') + '  ·  ' + jointCount(teams.length);
     link.onclick = () => {
       const name = active.name;
       reset();

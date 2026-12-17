@@ -72,7 +72,7 @@ h1 { font-size: clamp(76px, 7.7vw, 111px); font-weight: 480; line-height: 1; let
 .profiles { flex-wrap: wrap; gap: 14px 25px; color: var(--green); }
 .profiles a { gap: 7px; font-size: 14px; }
 .profiles .icon { width: 19px; height: 19px; }
-#network { width: 104%; justify-self: center; container-type: inline-size; }
+#network { position: relative; width: 104%; justify-self: center; container-type: inline-size; }
 .network-map { position: relative; isolation: isolate; }
 .network-map::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -116,16 +116,13 @@ h1 { font-size: clamp(76px, 7.7vw, 111px); font-weight: 480; line-height: 1; let
 #joint-papers span { color: #d9eee5; font-size: 13px; white-space: nowrap; }
 #joint-papers .icon { transform: rotate(45deg); }
 #joint-papers:hover { background: var(--green); }
-#network figcaption { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-size: 14px; }
-#network-counts { white-space: pre; }
-#motion { display: grid; place-items: center; width: 32px; height: 32px; color: var(--green); border-radius: 50%; border: 1px solid #b3cbbf; }
+#motion { position: absolute; bottom: 0; right: 0; display: grid; place-items: center; width: 32px; height: 32px; color: var(--green); border-radius: 50%; border: 1px solid #b3cbbf; }
 #motion:hover { background: var(--band); }
 #motion:not(.paused) path + path, #motion.paused path:first-child { display: none; }
 @container (max-width: 460px) {
   .person.minor text { display: none; }
   .person text { font-size: 19px; }
   .person.major text { font-size: 21px; }
-  #network figcaption { font-size: 13px; margin-top: 8px; }
 }
 @container (max-width: 350px) {
   .person text { font-size: 21px; }
@@ -189,6 +186,8 @@ select { height: 42px; padding: 0 10px; }
 .history span, .history small { font-size: 14px; color: var(--muted); }
 .history span { grid-column: 1/-1; }
 .history strong { font-weight: 600; }
+.history a { font-weight: 550; color: var(--green); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #acc6bb; }
+.history a:hover { color: var(--rust); text-decoration-color: currentColor; }
 footer { background: var(--ink); color: var(--paper); font-size: 14px; }
 footer .wrap { flex-wrap: wrap; gap: 12px 30px; min-height: 100px; padding-block: 26px; }
 footer a:hover { color: #ffb58d; }

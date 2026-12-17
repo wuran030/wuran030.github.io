@@ -20,9 +20,11 @@ The homepage uses plain HTML, CSS and JavaScript. GitHub Pages uses `_config.yml
 
 ## Publication updates
 
-The [public Scholar profile](https://scholar.google.com/citations?user=m0RQNO8AAAAJ&hl=en) supplies article metadata and citation counts. The workflow in `.github/workflows/google_scholar_crawler.yaml` runs on pushes to master or main, on manual dispatch and every six hours. It needs GitHub Actions enabled and write access to the data branch. It defaults to the public ID in the workflow. If an existing GOOGLE_SCHOLAR_ID repository secret overrides that ID, it should match the profile in the publication data file.
+The workflow in `.github/workflows/google_scholar_crawler.yaml` runs every six hours, on manual dispatch and when the crawler or workflow changes on master or main. It needs GitHub Actions enabled and write access to the `google-scholar-stats` branch. Ordinary homepage edits no longer trigger Scholar requests.
 
-On success the workflow publishes the JSON files on the google-scholar-stats branch. It does not change the homepage source. If Scholar is inaccessible or returns an incomplete page the job fails before publication. The browser checks the data branch, uses a CDN as a fallback, and preserves the latest validated cached or bundled snapshot. The date above the list indicates the source date. New papers can appear after Scholar lists them and the next successful sync completes.
+- The [public Scholar profile](https://scholar.google.com/citations?user=m0RQNO8AAAAJ&hl=en) supplies `gs_data.json` and the citation badge. The workflow requests one public profile page with up to 100 entries. It rejects partial lists. If the GOOGLE_SCHOLAR_ID secret is set, it must match the ID in the publication data file.
+- The [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) supplies `crossref.json`. Only journal articles with a DOI and a matching name and [ORCID](https://orcid.org/0009-0008-1436-5736) on the same author qualify. Publishers sometimes omit ORCID, so this feed supplements Scholar. The site merges both feeds and manual entries by DOI and normalized title, retaining Scholar IDs for ESI labels.
+- If Scholar returns HTTP 403, 429 or a server error, the job warns and keeps the last valid Scholar snapshot and date for this profile. Crossref can still publish new papers. If both sources fail, or no usable Scholar baseline exists when access is denied, the job fails. Each source has its own date and browser cache. The frontend also has a bundled Scholar snapshot for offline use.
 
 To run crawler tests in an environment with Python 3.11 and `google_scholar_crawler/requirements.txt` installed, use `python3 -m unittest discover -s google_scholar_crawler`.
 

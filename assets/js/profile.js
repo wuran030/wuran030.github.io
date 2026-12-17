@@ -65,12 +65,13 @@ const byYear = (a,b) => Number(b.year) - Number(a.year) || a.title.localeCompare
 const journals = new Set(bibliography.abs3.map(normalize));
 const byId = new Map(bibliography.snapshot.papers.map(p => [p.id, p]));
 const byTitle = new Map(bibliography.snapshot.papers.map(p => [normalize(p.title), p]));
-const feeds = [
-  'https://raw.githubusercontent.com/wuran030/wuran030.github.io/google-scholar-stats/gs_data.json',
-  'https://cdn.jsdelivr.net/gh/wuran030/wuran030.github.io@google-scholar-stats/gs_data.json'
+const feedHosts = [
+  'https://raw.githubusercontent.com/wuran030/wuran030.github.io/google-scholar-stats/',
+  'https://cdn.jsdelivr.net/gh/wuran030/wuran030.github.io@google-scholar-stats/'
 ];
-const cacheKey = 'scholar-v1-' + bibliography.profile;
-let currentDate = 0;
+const orcid = '0009-0008-1436-5736';
+let scholar = bibliography.snapshot;
+let crossref = {papers:[]};
 let papers = [];
 let previewSize = 10;
 let filter = 'all';
@@ -86,8 +87,7 @@ function scholarLink(paper) {
 }
 
 function parseFeed(data) {
-  if (data?.scholar_id !== bibliography.profile || !data.publications ||
-      !(Date.parse(data.updated) > currentDate)) return null;
+  if (data?.scholar_id !== bibliography.profile || !data.publications) return null;
   const rows = Object.entries(data.publications);
   if (rows.length < bibliography.snapshot.papers.length * .8) return null;
   const items = [];
@@ -105,6 +105,16 @@ function parseFeed(data) {
     });
   }
   return {updated:data.updated, papers:items};
+}
+
+function parseCrossref(data) {
+  if (data?.orcid !== orcid || !Array.isArray(data.papers) || !data.papers.length) return null;
+  for (const p of data.papers) {
+    if (![p.title,p.authors,p.journal,p.doi,p.year].every(s => typeof s === 'string' && s.trim()) ||
+        !/^10\.\d{4,9}\/\S+$/.test(p.doi) || !/^\d{4}$/.test(p.year) ||
+        !splitAuthors(p.authors).some(name => authorName.test(name))) return null;
+  }
+  return data;
 }
 
 function featuredFirst(items) {
@@ -129,11 +139,16 @@ function featuredFirst(items) {
   };
 }
 
-function loadList(source) {
+function loadList() {
   const unique = new Map();
-  for (const paper of [...source.papers, ...bibliography.additional]) {
+  const seenDois = new Set();
+  // Preserve Scholar IDs and annotations, even once a supplemental article is indexed.
+  const doiByTitle = new Map(crossref.papers.map(p => [normalize(p.title), p.doi]));
+  for (const paper of [...scholar.papers, ...bibliography.additional, ...crossref.papers]) {
     const key = normalize(paper.title) || paper.id;
-    if (unique.has(key)) continue;
+    const doi = paper.doi || doiByTitle.get(key);
+    if (unique.has(key) || (doi && seenDois.has(doi.toLowerCase()))) continue;
+    if (doi) seenDois.add(doi.toLowerCase());
     const journal = paper.journal === 'GLOBAL NEST JOURNAL' ? 'Global NEST Journal' : paper.journal;
     const originalId = byTitle.get(key)?.id;
     const hasLabel = ids => ids.includes(paper.id) || ids.includes(originalId);
@@ -143,16 +158,19 @@ function loadList(source) {
     const names = splitAuthors(paper.authors);
     const firstAuthor = authorName.test(names[0]);
     const solo = firstAuthor && names.length === 1;
-    unique.set(key, {...paper, journal, esi, highlyCited, hot, firstAuthor, solo,
+    unique.set(key, {...paper, doi, journal, esi, highlyCited, hot, firstAuthor, solo,
       coauthors:coauthors(names), abs:journals.has(normalize(journal))});
   }
   const {ordered, featuredCount} = featuredFirst(unique.values());
   papers = ordered;
   previewSize = Math.max(10, featuredCount);
-  currentDate = Date.parse(source.updated);
-  $('#stamp').textContent = 'Scholar data as of ' + new Date(currentDate).toLocaleDateString('en-GB', {
+  const date = value => new Date(value).toLocaleDateString('en-GB', {
     day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
   });
+  const primary = date(scholar.updated);
+  const secondary = crossref.updated && date(crossref.updated);
+  $('#stamp').textContent = secondary === primary ? 'Scholar & Crossref · ' + primary :
+    'Scholar · ' + primary + (secondary ? ' · Crossref · ' + secondary : '');
   render();
   if (typeof updateNetwork === 'function') updateNetwork(papers, showJointPapers);
 }
@@ -257,30 +275,39 @@ $('#more').onclick = () => {
   render();
   if (!expanded) $('#publications').scrollIntoView();
 };
-loadList(bibliography.snapshot);
+loadList();
 $('.library').hidden = false;
 
-async function refresh() {
-  // Keep the newest validated copy when GitHub is blocked or a fetch is delayed.
+async function refresh(file, cacheKey, current, parse, apply) {
+  // Each source has its own clock. A new Crossref record cannot make stale Scholar data look fresh.
+  let since = current.updated ? Date.parse(current.updated) : 0;
+  function accept(data) {
+    if (!(Date.parse(data?.updated) > since)) return false;
+    const next = parse(data);
+    if (!next) return false;
+    since = Date.parse(next.updated);
+    apply(next);
+    loadList();
+    return true;
+  }
   try {
-    const cached = parseFeed(JSON.parse(localStorage.getItem(cacheKey)));
-    if (cached) loadList(cached);
+    accept(JSON.parse(localStorage.getItem(cacheKey)));
   } catch { /* Local storage is optional. */ }
-  for (const url of feeds) {
+  for (const host of feedHosts) {
     const stop = new AbortController();
     const timeout = setTimeout(() => stop.abort(), 7000);
     try {
-      const response = await fetch(url, {signal: stop.signal, referrerPolicy: 'no-referrer'});
+      const response = await fetch(host + file, {signal: stop.signal, referrerPolicy: 'no-referrer'});
       if (!response.ok) continue;
       const data = await response.json();
-      const updated = parseFeed(data);
-      if (updated) {
-        loadList(updated);
+      if (accept(data)) {
         try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch { /* Optional. */ }
+        break;
       }
-      if (updated || Date.parse(data.updated) <= currentDate) break;
+      if (Date.parse(data.updated) === since) break;
     } catch { /* Try the alternate host or retain the dated local copy. */ }
     finally { clearTimeout(timeout); }
   }
 }
-refresh();
+refresh('gs_data.json', 'scholar-v1-' + bibliography.profile, scholar, parseFeed, data => { scholar = data; });
+refresh('crossref.json', 'crossref-v1-' + orcid, crossref, parseCrossref, data => { crossref = data; });

@@ -13,13 +13,13 @@ const bibliography = {
   // One representative paper per journal, plus every solo and ESI paper.
   featuredOrder: [
     'Energy Economics',
+    'IEEE Transactions on Engineering Management',
     'Annals of Operations Research',
     'solo',
     'esi',
     'Journal of Forecasting',
     'Renewable Energy',
     'Chaos, Solitons & Fractals',
-    'IEEE Transactions on Engineering Management',
     'Nonlinear Dynamics'
   ],
   // The original website also lists this paper. Merge by title once it appears on Scholar.

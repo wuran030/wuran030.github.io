@@ -1,0 +1,90 @@
+{
+  "orcid": "0009-0008-1436-5736",
+  "updated": "2026-12-17T09:51:17+00:00",
+  "papers": [
+    {
+      "title": "European Union Allowance price forecasting with Multidimensional Uncertainties: A TCN‐iTransformer Approach for Interval Estimation",
+      "doi": "10.1002/for.70024",
+      "authors": "R Wu, MZ Abedin, H Zeng, B Lucey",
+      "year": "2025",
+      "journal": "Journal of Forecasting"
+    },
+    {
+      "title": "Forecasting Bitcoin Futures Prices Under Multiple Uncertainties Using a Hybrid Deep Learning Model",
+      "doi": "10.1002/for.70244",
+      "authors": "H Zeng, MZ Abedin, P Hajek, R Wu",
+      "year": "2026",
+      "journal": "Journal of Forecasting"
+    },
+    {
+      "title": "Carbon neutrality policy uncertainty and technology markets in China: Tail-risk connectedness, multiscale transmission, and portfolio implications",
+      "doi": "10.1016/j.cnt.2026.100036",
+      "authors": "R Wu, S Zheng, Z Su",
+      "year": "2026",
+      "journal": "Carbon Neutral Technologies"
+    },
+    {
+      "title": "Forecasting the European Union allowance price tail risk with the integrated deep belief and mixture density networks",
+      "doi": "10.1016/j.chaos.2025.116786",
+      "authors": "R Wu",
+      "year": "2025",
+      "journal": "Chaos, Solitons & Fractals"
+    },
+    {
+      "title": "Exploring the connectedness and risk spillover in the energy, agriculture, and metal commodity markets: evidence from multilayer time-varying frequency networks",
+      "doi": "10.1057/s41283-026-00194-y",
+      "authors": "R Wu",
+      "year": "2026",
+      "journal": "Risk Management"
+    },
+    {
+      "title": "Forecasting Real Estate Investment Trusts Index with Deep Learning Framework",
+      "doi": "10.1007/s10614-026-11537-y",
+      "authors": "R Wu, MA Rahman, MZ Abedin, H Zeng",
+      "year": "2026",
+      "journal": "Computational Economics"
+    },
+    {
+      "title": "Adjustment strategies and chaos in duopoly supply chains: The impacts of carbon trading markets and emission reduction policies",
+      "doi": "10.1016/j.iref.2024.103482",
+      "authors": "R Wu, M Li, F Liu, H Zeng, X Cong",
+      "year": "2024",
+      "journal": "International Review of Economics & Finance"
+    },
+    {
+      "title": "From ethics to efficiency: Understanding the interconnected dynamics of ESG performance, financial efficiency, and cash holdings in China",
+      "doi": "10.1016/j.frl.2024.105419",
+      "authors": "Z Wang, C Zhang, R Wu, L Sha",
+      "year": "2024",
+      "journal": "Finance Research Letters"
+    },
+    {
+      "title": "Multidimensional time–frequency risk spillovers among global energy enterprises: Firm-level evidence from higher-moment connectedness",
+      "doi": "10.1016/j.eneco.2026.109679",
+      "authors": "R Wu, C Gong, Z Su",
+      "year": "2026",
+      "journal": "Energy Economics"
+    },
+    {
+      "title": "How economic policy uncertainty affects common prosperity in China? The mediating role of green finance and the moderating role of low-carbon technology",
+      "doi": "10.1016/j.frl.2024.105701",
+      "authors": "Y Sun, L Zhou, D Wang, K Jin, Q Wu, R Wu",
+      "year": "2024",
+      "journal": "Finance Research Letters"
+    },
+    {
+      "title": "Impact of carbon emissions, green energy, artificial intelligence and high-tech policy uncertainty on China’s financial market",
+      "doi": "10.1016/j.frl.2025.107599",
+      "authors": "X Zhang, G Li, R Wu, H Zeng, S Ma",
+      "year": "2025",
+      "journal": "Finance Research Letters"
+    },
+    {
+      "title": "HyperVIX: A GWO‐Optimized ARIMA‐LSTM Hybrid Model for CBOE Volatility Index (VIX) Forecasting",
+      "doi": "10.1002/for.70037",
+      "authors": "R Wu, AD Ahmed, MZ Abedin, H Zeng",
+      "year": "2025",
+      "journal": "Journal of Forecasting"
+    }
+  ]
+}

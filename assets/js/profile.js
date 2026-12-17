@@ -1,0 +1,260 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+$('#year').textContent = new Date().getFullYear();
+// Retain the original visitor counter on the published site only.
+if (location.hostname === 'wuran030.github.io') {
+  const counter = document.createElement('script');
+  counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+  counter.async = true;
+  document.body.append(counter);
+}
+
+// Navigation and the research carousel work independently of the publication feed.
+const menu = $('#menu');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  $('#nav').classList.toggle('open', open);
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('#nav').classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+const links = $$('#nav a');
+function activeSection() {
+  const y = $('header').offsetHeight + 65;
+  const current = links.filter(link => $(link.hash).getBoundingClientRect().top <= y).pop() || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', activeSection, {passive:true});
+window.addEventListener('resize', activeSection);
+activeSection();
+
+const studies = $$('.study');
+let slide = 0;
+function showStudy(delta) {
+  slide = (slide + delta + studies.length) % studies.length;
+  studies.forEach((study, i) => { study.hidden = slide !== i; });
+  $('#counter').textContent = [slide + 1, studies.length].map(n => String(n).padStart(2, '0')).join(' / ');
+}
+$('#previous').onclick = () => showStudy(-1);
+$('#next').onclick = () => showStudy(1);
+$('.slide-controls').hidden = false;
+
+// Match articles by Scholar ID, falling back to the normalized title for merged records.
+const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const authorName = /^(?:R\.?|Ran)\s+Wu$/i;
+const splitAuthors = authors => authors.split(/,\s*|\s+and\s+/).map(name => name.trim());
+const byYear = (a,b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title, 'en');
+const journals = new Set(bibliography.abs3.map(normalize));
+const byId = new Map(bibliography.snapshot.papers.map(p => [p.id, p]));
+const byTitle = new Map(bibliography.snapshot.papers.map(p => [normalize(p.title), p]));
+const feeds = [
+  'https://raw.githubusercontent.com/wuran030/wuran030.github.io/google-scholar-stats/gs_data.json',
+  'https://cdn.jsdelivr.net/gh/wuran030/wuran030.github.io@google-scholar-stats/gs_data.json'
+];
+const cacheKey = 'scholar-v1-' + bibliography.profile;
+let currentDate = 0;
+let papers = [];
+let previewSize = 10;
+let filter = 'all';
+let expanded = false;
+
+function scholarLink(paper) {
+  const url = new URL('https://scholar.google.com/citations');
+  url.searchParams.set('view_op', 'view_citation');
+  url.searchParams.set('user', bibliography.profile);
+  url.searchParams.set('citation_for_view', bibliography.profile + ':' + paper.id);
+  return url.href;
+}
+
+function parseFeed(data) {
+  if (data?.scholar_id !== bibliography.profile || !data.publications ||
+      !(Date.parse(data.updated) > currentDate)) return null;
+  const rows = Object.entries(data.publications);
+  if (rows.length < bibliography.snapshot.papers.length * .8) return null;
+  const items = [];
+  for (const [key, entry] of rows) {
+    const [profile, id] = key.split(':');
+    const bib = entry.bib;
+    if (profile !== bibliography.profile || !/^[A-Za-z0-9_-]+$/.test(id || '') ||
+        typeof bib?.title !== 'string' || !bib.title.trim()) return null;
+    const known = byId.get(id) || byTitle.get(normalize(bib.title));
+    items.push({
+      id, title: bib.title.trim(),
+      year: String(bib.pub_year || known?.year || ''),
+      journal: String(bib.journal || known?.journal || bib.citation || ''),
+      authors: String(bib.author || known?.authors || ''), doi: known?.doi
+    });
+  }
+  return {updated:data.updated, papers:items};
+}
+
+function featuredFirst(items) {
+  // The same paper can be a sole-authored work, an ESI paper and a journal pick.
+  const highlights = new Set();
+  const remaining = new Set();
+  const newest = [...items].sort(byYear);
+  for (const group of bibliography.featuredOrder) {
+    if (group === 'solo' || group === 'esi') {
+      for (const paper of newest) if (paper[group]) highlights.add(paper);
+      continue;
+    }
+    const key = normalize(group);
+    const matches = newest.filter(paper => normalize(paper.journal) === key);
+    if (!matches.length) continue;
+    highlights.add(matches.find(paper => paper.firstAuthor) || matches[0]);
+    for (const paper of matches) remaining.add(paper);
+  }
+  return {
+    ordered: [...new Set([...highlights, ...remaining, ...newest])],
+    featuredCount: highlights.size
+  };
+}
+
+function loadList(source) {
+  const unique = new Map();
+  for (const paper of [...source.papers, ...bibliography.additional]) {
+    const key = normalize(paper.title) || paper.id;
+    if (unique.has(key)) continue;
+    const journal = paper.journal === 'GLOBAL NEST JOURNAL' ? 'Global NEST Journal' : paper.journal;
+    const originalId = byTitle.get(key)?.id;
+    const hasLabel = ids => ids.includes(paper.id) || ids.includes(originalId);
+    const highlyCited = hasLabel(bibliography.esi);
+    const hot = hasLabel(bibliography.hot);
+    const esi = highlyCited || hot;
+    const names = splitAuthors(paper.authors);
+    const firstAuthor = authorName.test(names[0]);
+    const solo = firstAuthor && names.length === 1;
+    unique.set(key, {...paper, journal, esi, highlyCited, hot, firstAuthor, solo, abs:journals.has(normalize(journal))});
+  }
+  const {ordered, featuredCount} = featuredFirst(unique.values());
+  papers = ordered;
+  previewSize = Math.max(10, featuredCount);
+  currentDate = Date.parse(source.updated);
+  $('#stamp').textContent = 'Scholar data as of ' + new Date(currentDate).toLocaleDateString('en-GB', {
+    day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
+  });
+  render();
+}
+
+function el(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function paperItem(paper) {
+  const item = el('li', 'paper');
+  const body = el('div');
+  const heading = el('h3', 'paper-title');
+  const link = el('a');
+  link.href = paper.doi ? 'https://doi.org/' + paper.doi :
+    paper.id ? scholarLink(paper) : 'https://scholar.google.com/scholar?q=' + encodeURIComponent(paper.title);
+  const end = paper.title.lastIndexOf(' ') + 1;
+  const ending = el('span', 'ending', paper.title.slice(end));
+  ending.append($('#scholar svg').cloneNode(true));
+  link.append(paper.title.slice(0, end), ending);
+  heading.append(link);
+  body.append(heading);
+  if (paper.authors) {
+    const authors = el('p', 'authors');
+    // Keep external metadata as text, including names with apostrophes or markup.
+    splitAuthors(paper.authors).forEach((name, i) => {
+      if (i) authors.append(', ');
+      authors.append(authorName.test(name) ? el('strong', '', 'Ran Wu') : name);
+    });
+    body.append(authors);
+  }
+  const venue = el('p', 'venue', paper.journal);
+  if (paper.esi) {
+    const label = paper.highlyCited && paper.hot ? 'ESI Highly Cited & Hot Paper'
+      : paper.hot ? 'ESI Hot Paper' : 'ESI Highly Cited';
+    venue.append(el('span', paper.hot ? 'badge esi hot' : 'badge esi', label));
+  }
+  if (paper.abs) {
+    const badge = el('span', 'badge abs', 'ABS 3');
+    badge.title = 'Chartered ABS Academic Journal Guide 2024, grade 3';
+    venue.append(badge);
+  }
+  body.append(venue);
+  item.append(el('span', 'year', paper.year || '—'), body);
+  return item;
+}
+
+function render() {
+  const query = $('#query').value.toLowerCase().trim().split(/\s+/);
+  const filtered = papers.filter(paper => {
+    if (filter !== 'all' && !paper[filter]) return false;
+    const words = [paper.title, paper.journal, paper.authors.replace(/\bR\.? Wu\b/g, 'Ran Wu'), paper.year, paper.doi].join(' ').toLowerCase();
+    return query.every(word => words.includes(word));
+  });
+  if ($('#sort').value === 'year') filtered.sort(byYear);
+  const shown = expanded ? filtered : filtered.slice(0, previewSize);
+  $('#papers').replaceChildren(...shown.map(paperItem));
+  const total = filtered.length;
+  $('#results').textContent = (total > shown.length ? 'Showing ' + shown.length + ' of ' : '') + total + (total === 1 ? ' paper' : ' papers');
+  $('.empty').hidden = total > 0;
+  $('#more').hidden = total <= previewSize;
+  $('#more').textContent = expanded ? 'Show fewer papers' : 'Show all ' + total + ' papers';
+  $('#more').setAttribute('aria-expanded', String(expanded));
+}
+
+function changeFilter(value) {
+  filter = value;
+  expanded = false;
+  $$('.filters button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
+  render();
+}
+for (const button of $$('.filters button')) button.onclick = () => changeFilter(button.dataset.filter);
+$('#query').oninput = () => changeFilter(filter);
+$('#sort').onchange = render;
+$('#clear').onclick = () => {
+  $('#query').value = '';
+  changeFilter('all');
+  $('#query').focus();
+};
+$('#more').onclick = () => {
+  expanded = !expanded;
+  render();
+  if (!expanded) $('#publications').scrollIntoView();
+};
+loadList(bibliography.snapshot);
+$('.library').hidden = false;
+
+async function refresh() {
+  // Keep the newest validated copy when GitHub is blocked or a fetch is delayed.
+  try {
+    const cached = parseFeed(JSON.parse(localStorage.getItem(cacheKey)));
+    if (cached) loadList(cached);
+  } catch { /* Local storage is optional. */ }
+  for (const url of feeds) {
+    const stop = new AbortController();
+    const timeout = setTimeout(() => stop.abort(), 7000);
+    try {
+      const response = await fetch(url, {signal: stop.signal, referrerPolicy: 'no-referrer'});
+      if (!response.ok) continue;
+      const data = await response.json();
+      const updated = parseFeed(data);
+      if (updated) {
+        loadList(updated);
+        try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch { /* Optional. */ }
+      }
+      if (updated || Date.parse(data.updated) <= currentDate) break;
+    } catch { /* Try the alternate host or retain the dated local copy. */ }
+    finally { clearTimeout(timeout); }
+  }
+}
+refresh();

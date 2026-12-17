@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" role="img">
+  <title>Risk spillovers across 50 energy firms, conceptual diagram</title>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#6f8c80" opacity=".34"/></pattern>
+    <g id="layer" stroke="currentColor">
+      <ellipse rx="130" ry="36" stroke-width=".8" fill="currentColor" fill-opacity=".055"/>
+      <ellipse rx="116" ry="29" stroke-width=".75" stroke-dasharray="3 3" fill="none"/>
+      <path d="M-109 1 -70-20 10 25 41-25 65 16-90 15-36-21 105 6-52 23-15-26 82-14-25 4 65 16 89-17-36-21-25 4-90 15-70-20 82-14 10 25-109 1 41-25 105 6-109 1M-36-21 10 25 105 6M-52 23 41-25" fill="none" stroke-width="1" opacity=".65"/>
+      <g fill="currentColor" stroke="#fafbf6" stroke-width="1.3">
+        <circle cx="-109" cy="1" r="4"/><circle cx="-70" cy="-20" r="4.3"/><circle cx="-90" cy="15" r="3.4"/>
+        <circle cx="-36" cy="-21" r="4.3"/><circle cx="-52" cy="23" r="4.5"/><circle cx="-25" cy="4" r="5"/>
+        <circle cx="41" cy="-25" r="5"/><circle cx="10" cy="25" r="4"/><circle cx="65" cy="16" r="4.5"/>
+        <circle cx="105" cy="6" r="5"/><circle cx="87" cy="-15" r="4"/><circle cx="-15" cy="-26" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="520" height="270" fill="url(#dots)"/>
+  <g transform="translate(185 63)" color="#256b5d">
+    <path d="M-109 1v140M-70-20v140M-25 4v140M41-25v140M105 6v140M87-15v140M10 25v140" fill="none" stroke="#236858" stroke-dasharray="3 3" opacity=".48"/>
+    <use href="#layer" opacity=".95"/>
+    <use href="#layer" y="94" opacity=".82"/>
+    <use href="#layer" y="140" opacity=".74"/>
+    <use href="#layer" y="47" color="#c35427" transform="translate(0 94) scale(1 -1)"/>
+    <path d="M130 0h30M130 94h30M130 140h30" fill="none" stroke="#5f887b"/><path d="M130 47h30" stroke="#c35427"/>
+    <g font-family="Arial,sans-serif" font-size="16" fill="#1f574e">
+      <text x="170" y="5">Returns</text><text x="170" y="52" fill="#ae451b" font-weight="bold">Volatility</text>
+      <text x="170" y="99">Skewness</text><text x="170" y="145">Kurtosis</text>
+    </g>
+  </g>
+  <text x="260" y="257" fill="#536f65" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4">CONCEPTUAL NETWORK LAYERS</text>
+</svg>

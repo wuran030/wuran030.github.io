@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270">
+  <title>Measuring carbon neutrality policy uncertainty in China</title>
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#6f8c80" opacity=".34"/></pattern>
+    <marker id="tip" markerWidth="6" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#286355"/></marker>
+    <g id="doc" stroke="#286355" fill="#f8faf2" stroke-width="1.6"><path d="M0 0h42l14 14v58H0Z"/><path d="M42 0v14h14M10 24h36M10 32h36M10 40h22M10 52h36M10 60h20"/><path d="M10 14h20" stroke="#c35427" stroke-width="3"/></g>
+    <g id="node"><path d="M0 0v46" stroke="#286355"/><circle cy="46" r="7" fill="#286355" stroke="white" stroke-width="1.5"/></g>
+  </defs>
+  <rect width="520" height="270" fill="url(#dots)"/>
+  <use href="#doc" x="46" y="58"/><use href="#doc" x="54" y="66"/><use href="#doc" x="62" y="74"/>
+  <g stroke="#286355" stroke-width="1.5"><path d="M135 108h59" marker-end="url(#tip)"/><path d="M316 108h56" marker-start="url(#tip)" marker-end="url(#tip)"/></g>
+  <circle cx="256" cy="108" r="47" stroke="#c35427" fill="#f8e7d7"/><circle cx="256" cy="108" r="40" fill="none" stroke="#c35427" stroke-dasharray="2 3"/>
+  <text x="256" y="115" text-anchor="middle" font-size="21" font-family="Georgia,serif" fill="#a34219">CNPU</text>
+  <g transform="translate(436 108)">
+    <circle r="46" fill="#dfede3" stroke="#286355" stroke-dasharray="3 4"/>
+    <use href="#node"/><use href="#node" transform="rotate(45)"/><use href="#node" transform="rotate(90)"/><use href="#node" transform="rotate(135)"/><use href="#node" transform="rotate(180)"/><use href="#node" transform="rotate(225)"/><use href="#node" transform="rotate(270)"/><use href="#node" transform="rotate(315)"/>
+    <circle r="10" fill="#286355"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="15" text-anchor="middle" fill="#1f574e">
+    <text x="82" y="196">Local policy<tspan x="82" dy="19">documents</tspan></text>
+    <text x="256" y="196">Monthly policy<tspan x="256" dy="19">uncertainty index</tspan></text>
+    <text x="436" y="196">Eight technology<tspan x="436" dy="19">indices</tspan></text>
+  </g>
+</svg>

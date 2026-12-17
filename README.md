@@ -11,7 +11,8 @@ The homepage uses plain HTML, CSS and JavaScript. GitHub Pages uses `_config.yml
 ## Editing
 
 - Edit the introduction, topics, research summaries, service and background in `index.html`.
-- Research diagrams in `images/` are conceptual illustrations. The article links next to them lead to the published studies. The globe is decorative.
+- Research diagrams in `images/` are conceptual illustrations. The article links next to them lead to the published studies.
+- The interactive network in `assets/js/coauthors.js` uses the same merged list as Publications. It counts each distinct coauthor name once per byline containing Ran Wu. Larger circles indicate more joint papers, and thicker lines indicate more papers shared by a pair. Scholar abbreviations can combine namesakes or split spelling variants. The layout table only sets positions and visible labels. New names receive positions automatically.
 - Layout, typography and responsive styles live in `assets/css/profile.css`. Interaction and bibliography rendering live in `assets/js/profile.js`.
 - The default “Featured first” order uses `featuredOrder` in `assets/js/publication-data.js`. It selects one paper per preferred journal, favoring first authorship and then recency. The `solo` and `esi` groups include every matching paper without duplicates. Other papers from these journals come next, followed by the remaining papers by year. Citation counts are omitted from the page.
 - The local publication snapshot and manual annotations live in `assets/js/publication-data.js`. List the part of the Scholar record ID after the colon in `esi` for Highly Cited Papers and `hot` for Hot Papers. The ESI Papers filter includes both lists and shows a single combined badge for a paper in both. Review these author-confirmed labels periodically. The preview expands to include all featured papers. In `abs3`, list only journals verified as grade 3 in the [Chartered ABS Academic Journal Guide](https://charteredabs.org/academic-journal-guide/) 2024. New journals require a separate rating check.
@@ -27,4 +28,4 @@ To run crawler tests in an environment with Python 3.11 and `google_scholar_craw
 
 ## Credits
 
-The original repository used [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io). See LICENSE. The new globe uses [Natural Earth](https://www.naturalearthdata.com/) public-domain land outlines. DM Sans and Newsreader are self-hosted with their OFL licenses in `assets/fonts`.
+The original repository used [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io). See LICENSE. The former globe illustration uses [Natural Earth](https://www.naturalearthdata.com/) public-domain land outlines. DM Sans and Newsreader are self-hosted with their OFL licenses in `assets/fonts`.

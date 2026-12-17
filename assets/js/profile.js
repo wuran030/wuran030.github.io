@@ -56,6 +56,11 @@ $('.slide-controls').hidden = false;
 const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const authorName = /^(?:R\.?|Ran)\s+Wu$/i;
 const splitAuthors = authors => authors.split(/,\s*|\s+and\s+/).map(name => name.trim());
+function coauthors(names) {
+  if (!names.some(name => authorName.test(name))) return [];
+  return [...new Set(names.filter(name => name && !authorName.test(name) &&
+    !/^(?:\.{3}|…|et al\.?)$/i.test(name)))];
+}
 const byYear = (a,b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title, 'en');
 const journals = new Set(bibliography.abs3.map(normalize));
 const byId = new Map(bibliography.snapshot.papers.map(p => [p.id, p]));
@@ -69,6 +74,7 @@ let currentDate = 0;
 let papers = [];
 let previewSize = 10;
 let filter = 'all';
+let collaborator = '';
 let expanded = false;
 
 function scholarLink(paper) {
@@ -137,7 +143,8 @@ function loadList(source) {
     const names = splitAuthors(paper.authors);
     const firstAuthor = authorName.test(names[0]);
     const solo = firstAuthor && names.length === 1;
-    unique.set(key, {...paper, journal, esi, highlyCited, hot, firstAuthor, solo, abs:journals.has(normalize(journal))});
+    unique.set(key, {...paper, journal, esi, highlyCited, hot, firstAuthor, solo,
+      coauthors:coauthors(names), abs:journals.has(normalize(journal))});
   }
   const {ordered, featuredCount} = featuredFirst(unique.values());
   papers = ordered;
@@ -147,6 +154,7 @@ function loadList(source) {
     day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
   });
   render();
+  if (typeof updateNetwork === 'function') updateNetwork(papers, showJointPapers);
 }
 
 function el(tag, className, text) {
@@ -197,6 +205,7 @@ function paperItem(paper) {
 function render() {
   const query = $('#query').value.toLowerCase().trim().split(/\s+/);
   const filtered = papers.filter(paper => {
+    if (collaborator && !paper.coauthors.includes(collaborator)) return false;
     if (filter !== 'all' && !paper[filter]) return false;
     const words = [paper.title, paper.journal, paper.authors.replace(/\bR\.? Wu\b/g, 'Ran Wu'), paper.year, paper.doi].join(' ').toLowerCase();
     return query.every(word => words.includes(word));
@@ -204,6 +213,10 @@ function render() {
   if ($('#sort').value === 'year') filtered.sort(byYear);
   const shown = expanded ? filtered : filtered.slice(0, previewSize);
   $('#papers').replaceChildren(...shown.map(paperItem));
+  const selected = $('#coauthor-filter');
+  selected.hidden = !collaborator;
+  selected.textContent = 'With ' + collaborator + ' ×';
+  selected.setAttribute('aria-label', 'Remove coauthor filter for ' + collaborator);
   const total = filtered.length;
   $('#results').textContent = (total > shown.length ? 'Showing ' + shown.length + ' of ' : '') + total + (total === 1 ? ' paper' : ' papers');
   $('.empty').hidden = total > 0;
@@ -218,10 +231,23 @@ function changeFilter(value) {
   $$('.filters button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
   render();
 }
+function showJointPapers(name) {
+  collaborator = name;
+  $('#query').value = '';
+  changeFilter('all');
+  // Set focus after the browser has navigated to the publications fragment.
+  requestAnimationFrame(() => $('#coauthor-filter').focus({preventScroll:true}));
+}
+$('#coauthor-filter').onclick = () => {
+  collaborator = '';
+  changeFilter(filter);
+  $('.filters [aria-pressed=true]').focus({preventScroll:true});
+};
 for (const button of $$('.filters button')) button.onclick = () => changeFilter(button.dataset.filter);
 $('#query').oninput = () => changeFilter(filter);
 $('#sort').onchange = render;
 $('#clear').onclick = () => {
+  collaborator = '';
   $('#query').value = '';
   changeFilter('all');
   $('#query').focus();

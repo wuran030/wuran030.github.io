@@ -12,6 +12,7 @@
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/profile.css">
   <script defer src="assets/js/publication-data.js"></script>
+  <script defer src="assets/js/coauthors.js"></script>
   <script defer src="assets/js/profile.js"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Ran Wu","url":"https://wuran030.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Southeast University"},"sameAs":["https://orcid.org/0009-0008-1436-5736","https://scholar.google.com/citations?user=m0RQNO8AAAAJ"]}
@@ -65,7 +66,38 @@
           <a href="https://orcid.org/0009-0008-1436-5736"><svg class="icon"><use href="#orcid"/></svg>ORCID</a>
         </div>
       </div>
-      <img class="globe" src="images/globe.svg" alt="" width="650" height="510" fetchpriority="high">
+      <figure id="network" aria-label="Coauthor network" hidden>
+        <div class="network-map">
+          <svg viewBox="0 0 600 470" role="group" aria-label="Coauthors of Ran Wu" aria-describedby="network-guide">
+            <desc id="network-guide">Larger circles represent more joint papers. Lines connect authors who published together. Use the arrow keys to explore, then Enter to view papers.</desc>
+            <g class="network-guides" aria-hidden="true">
+              <ellipse cx="300" cy="235" rx="271" ry="202" transform="rotate(-12 300 235)"/>
+              <ellipse cx="300" cy="235" rx="212" ry="159" transform="rotate(19 300 235)"/>
+              <path d="M105 68h12m-6-6v12M483 408h12m-6-6v12M529 89h10m-5-5v10M57 346h10m-5-5v10"/>
+            </g>
+            <g id="ties" aria-hidden="true"></g>
+            <g id="people"></g>
+            <g transform="translate(300 235)" class="network-center" aria-hidden="true">
+              <circle r="48" fill="none" stroke="var(--green)" stroke-opacity=".5" stroke-dasharray="1 5"/>
+              <circle r="43" fill="var(--paper)" stroke="#80afa1"/>
+              <circle r="38" fill="var(--ink)"/>
+              <text y="6" text-anchor="middle" fill="var(--paper)">Ran Wu</text>
+            </g>
+          </svg>
+          <a id="joint-papers" href="#publications" hidden>
+            <strong></strong><span></span><svg class="icon"><use href="#arrow"/></svg>
+          </a>
+        </div>
+        <figcaption>
+          <span id="network-counts"></span>
+          <button type="button" id="motion" aria-label="Pause animation">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6v12m6-12v12" stroke-width="2.5"/>
+              <path d="m8 5 10 7-10 7Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </figcaption>
+      </figure>
     </section>
     <section class="feature" id="research" aria-labelledby="recent">
       <div class="wrap">
@@ -127,7 +159,10 @@
             <option value="year">Newest first</option>
           </select>
         </div>
-        <div class="list-info"><span id="results" role="status"></span><span id="stamp"></span></div>
+        <div class="list-info">
+          <button type="button" id="coauthor-filter" hidden></button>
+          <span id="results" role="status"></span><span id="stamp"></span>
+        </div>
         <ol id="papers"></ol>
         <div class="empty" hidden>No matching papers. <button type="button" id="clear">Clear filters</button></div>
         <button id="more" type="button" hidden>Show all papers</button>

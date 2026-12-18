@@ -1,6 +1,6 @@
 # Ran Wu · Academic homepage
 
-English personal site for [Ran Wu](https://wuran030.github.io/), a PhD candidate at Southeast University.
+English personal site for [Ran Wu](https://wuran030.github.io/), PhD · Southeast University.
 
 ## Local preview
 

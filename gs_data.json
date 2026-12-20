@@ -1,13 +1,13 @@
 {
   "scholar_id": "m0RQNO8AAAAJ",
   "name": "Ran Wu (巫然)",
-  "citedby": 530,
-  "citedby5y": 530,
+  "citedby": 538,
+  "citedby5y": 538,
   "hindex": 15,
   "hindex5y": 15,
   "i10index": 17,
   "i10index5y": 17,
-  "updated": "2026-12-18T12:45:06+00:00",
+  "updated": "2026-12-20T17:25:11+00:00",
   "publications": {
     "m0RQNO8AAAAJ:MXK_kJrjxJIC": {
       "author_pub_id": "m0RQNO8AAAAJ:MXK_kJrjxJIC",
@@ -18,7 +18,7 @@
         "journal": "Journal of Environmental Management",
         "pub_year": "2025"
       },
-      "num_citations": 100,
+      "num_citations": 101,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:MXK_kJrjxJIC"
     },
     "m0RQNO8AAAAJ:u5HHmVD_uO8C": {
@@ -30,7 +30,7 @@
         "journal": "International Review of Economics & Finance",
         "pub_year": "2024"
       },
-      "num_citations": 59,
+      "num_citations": 60,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:u5HHmVD_uO8C"
     },
     "m0RQNO8AAAAJ:IjCSPb-OGe4C": {
@@ -42,7 +42,7 @@
         "journal": "Tourism Economics",
         "pub_year": "2025"
       },
-      "num_citations": 41,
+      "num_citations": 42,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:IjCSPb-OGe4C"
     },
     "m0RQNO8AAAAJ:QIV2ME_5wuYC": {
@@ -78,8 +78,20 @@
         "journal": "Ocean & Coastal Management",
         "pub_year": "2024"
       },
-      "num_citations": 26,
+      "num_citations": 27,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:2osOgNQ5qMEC"
+    },
+    "m0RQNO8AAAAJ:Zph67rFs4hoC": {
+      "author_pub_id": "m0RQNO8AAAAJ:Zph67rFs4hoC",
+      "bib": {
+        "title": "The dynamics between clean energy, green bonds, grain commodities, and cryptocurrencies: Evidence from correlation and portfolio hedging",
+        "author": "R Wu, J Yan, C Işık",
+        "citation": "Economic Change and Restructuring 58 (4), 60, 2025",
+        "journal": "Economic Change and Restructuring",
+        "pub_year": "2025"
+      },
+      "num_citations": 24,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:Zph67rFs4hoC"
     },
     "m0RQNO8AAAAJ:8k81kl-MbHgC": {
       "author_pub_id": "m0RQNO8AAAAJ:8k81kl-MbHgC",
@@ -92,18 +104,6 @@
       },
       "num_citations": 24,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:8k81kl-MbHgC"
-    },
-    "m0RQNO8AAAAJ:Zph67rFs4hoC": {
-      "author_pub_id": "m0RQNO8AAAAJ:Zph67rFs4hoC",
-      "bib": {
-        "title": "The dynamics between clean energy, green bonds, grain commodities, and cryptocurrencies: Evidence from correlation and portfolio hedging",
-        "author": "R Wu, J Yan, C Işık",
-        "citation": "Economic Change and Restructuring 58 (4), 60, 2025",
-        "journal": "Economic Change and Restructuring",
-        "pub_year": "2025"
-      },
-      "num_citations": 23,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:Zph67rFs4hoC"
     },
     "m0RQNO8AAAAJ:9ZlFYXVOiuMC": {
       "author_pub_id": "m0RQNO8AAAAJ:9ZlFYXVOiuMC",
@@ -150,8 +150,20 @@
         "journal": "Chaos, Solitons & Fractals",
         "pub_year": "2025"
       },
-      "num_citations": 16,
+      "num_citations": 17,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:KlAtU1dfN6UC"
+    },
+    "m0RQNO8AAAAJ:ULOm3_A8WrAC": {
+      "author_pub_id": "m0RQNO8AAAAJ:ULOm3_A8WrAC",
+      "bib": {
+        "title": "European union allowance price forecasting with multidimensional uncertainties: a TCN‐iTransformer approach for interval estimation",
+        "author": "R Wu, MZ Abedin, H Zeng, B Lucey",
+        "citation": "Journal of Forecasting 45 (1), 88-113, 2026",
+        "journal": "Journal of Forecasting",
+        "pub_year": "2026"
+      },
+      "num_citations": 16,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:ULOm3_A8WrAC"
     },
     "m0RQNO8AAAAJ:4DMP91E08xMC": {
       "author_pub_id": "m0RQNO8AAAAJ:4DMP91E08xMC",
@@ -164,18 +176,6 @@
       },
       "num_citations": 15,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:4DMP91E08xMC"
-    },
-    "m0RQNO8AAAAJ:ULOm3_A8WrAC": {
-      "author_pub_id": "m0RQNO8AAAAJ:ULOm3_A8WrAC",
-      "bib": {
-        "title": "European union allowance price forecasting with multidimensional uncertainties: a TCN‐iTransformer approach for interval estimation",
-        "author": "R Wu, MZ Abedin, H Zeng, B Lucey",
-        "citation": "Journal of Forecasting 45 (1), 88-113, 2026",
-        "journal": "Journal of Forecasting",
-        "pub_year": "2026"
-      },
-      "num_citations": 15,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:ULOm3_A8WrAC"
     },
     "m0RQNO8AAAAJ:9yKSN-GCB0IC": {
       "author_pub_id": "m0RQNO8AAAAJ:9yKSN-GCB0IC",
@@ -210,7 +210,7 @@
         "journal": "Risk Management",
         "pub_year": "2026"
       },
-      "num_citations": 12,
+      "num_citations": 13,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:Wp0gIr-vW9MC"
     },
     "m0RQNO8AAAAJ:ZeXyd9-uunAC": {

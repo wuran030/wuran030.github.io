@@ -1,13 +1,13 @@
 {
   "scholar_id": "m0RQNO8AAAAJ",
   "name": "Ran Wu (巫然)",
-  "citedby": 538,
-  "citedby5y": 538,
+  "citedby": 545,
+  "citedby5y": 545,
   "hindex": 15,
   "hindex5y": 15,
   "i10index": 17,
   "i10index5y": 17,
-  "updated": "2026-12-20T17:25:11+00:00",
+  "updated": "2026-12-20T21:36:59+00:00",
   "publications": {
     "m0RQNO8AAAAJ:MXK_kJrjxJIC": {
       "author_pub_id": "m0RQNO8AAAAJ:MXK_kJrjxJIC",
@@ -141,18 +141,6 @@
       "num_citations": 19,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:dhFuZR0502QC"
     },
-    "m0RQNO8AAAAJ:KlAtU1dfN6UC": {
-      "author_pub_id": "m0RQNO8AAAAJ:KlAtU1dfN6UC",
-      "bib": {
-        "title": "Forecasting the European Union allowance price tail risk with the integrated deep belief and mixture density networks",
-        "author": "R Wu",
-        "citation": "Chaos, Solitons & Fractals 199, 116786, 2025",
-        "journal": "Chaos, Solitons & Fractals",
-        "pub_year": "2025"
-      },
-      "num_citations": 17,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:KlAtU1dfN6UC"
-    },
     "m0RQNO8AAAAJ:ULOm3_A8WrAC": {
       "author_pub_id": "m0RQNO8AAAAJ:ULOm3_A8WrAC",
       "bib": {
@@ -162,8 +150,20 @@
         "journal": "Journal of Forecasting",
         "pub_year": "2026"
       },
-      "num_citations": 16,
+      "num_citations": 18,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:ULOm3_A8WrAC"
+    },
+    "m0RQNO8AAAAJ:KlAtU1dfN6UC": {
+      "author_pub_id": "m0RQNO8AAAAJ:KlAtU1dfN6UC",
+      "bib": {
+        "title": "Forecasting the European Union allowance price tail risk with the integrated deep belief and mixture density networks",
+        "author": "R Wu",
+        "citation": "Chaos, Solitons & Fractals 199, 116786, 2025",
+        "journal": "Chaos, Solitons & Fractals",
+        "pub_year": "2025"
+      },
+      "num_citations": 18,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:KlAtU1dfN6UC"
     },
     "m0RQNO8AAAAJ:4DMP91E08xMC": {
       "author_pub_id": "m0RQNO8AAAAJ:4DMP91E08xMC",
@@ -174,7 +174,7 @@
         "journal": "Renewable Energy",
         "pub_year": "2026"
       },
-      "num_citations": 15,
+      "num_citations": 16,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:4DMP91E08xMC"
     },
     "m0RQNO8AAAAJ:9yKSN-GCB0IC": {
@@ -189,6 +189,18 @@
       "num_citations": 15,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:9yKSN-GCB0IC"
     },
+    "m0RQNO8AAAAJ:Wp0gIr-vW9MC": {
+      "author_pub_id": "m0RQNO8AAAAJ:Wp0gIr-vW9MC",
+      "bib": {
+        "title": "Exploring the connectedness and risk spillover in the energy, agriculture, and metal commodity markets: evidence from multilayer time-varying frequency networks",
+        "author": "R Wu",
+        "citation": "Risk Management 28 (2), 11, 2026",
+        "journal": "Risk Management",
+        "pub_year": "2026"
+      },
+      "num_citations": 14,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:Wp0gIr-vW9MC"
+    },
     "m0RQNO8AAAAJ:W7OEmFMy1HYC": {
       "author_pub_id": "m0RQNO8AAAAJ:W7OEmFMy1HYC",
       "bib": {
@@ -200,18 +212,6 @@
       },
       "num_citations": 14,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:W7OEmFMy1HYC"
-    },
-    "m0RQNO8AAAAJ:Wp0gIr-vW9MC": {
-      "author_pub_id": "m0RQNO8AAAAJ:Wp0gIr-vW9MC",
-      "bib": {
-        "title": "Exploring the connectedness and risk spillover in the energy, agriculture, and metal commodity markets: evidence from multilayer time-varying frequency networks",
-        "author": "R Wu",
-        "citation": "Risk Management 28 (2), 11, 2026",
-        "journal": "Risk Management",
-        "pub_year": "2026"
-      },
-      "num_citations": 13,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:Wp0gIr-vW9MC"
     },
     "m0RQNO8AAAAJ:ZeXyd9-uunAC": {
       "author_pub_id": "m0RQNO8AAAAJ:ZeXyd9-uunAC",
@@ -246,7 +246,7 @@
         "journal": "Journal of Forecasting",
         "pub_year": "2026"
       },
-      "num_citations": 4,
+      "num_citations": 5,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:4TOpqqG69KYC"
     },
     "m0RQNO8AAAAJ:qxL8FJ1GzNcC": {
@@ -309,6 +309,18 @@
       "num_citations": 2,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:mVmsd5A6BfQC"
     },
+    "m0RQNO8AAAAJ:TQgYirikUcIC": {
+      "author_pub_id": "m0RQNO8AAAAJ:TQgYirikUcIC",
+      "bib": {
+        "title": "Multidimensional time–frequency risk spillovers among global energy enterprises: Firm-level evidence from higher-moment connectedness",
+        "author": "R Wu, C Gong, Z Su",
+        "citation": "Energy Economics, 109679, 2026",
+        "journal": "Energy Economics",
+        "pub_year": "2026"
+      },
+      "num_citations": 1,
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:TQgYirikUcIC"
+    },
     "m0RQNO8AAAAJ:-f6ydRqryjwC": {
       "author_pub_id": "m0RQNO8AAAAJ:-f6ydRqryjwC",
       "bib": {
@@ -369,17 +381,17 @@
       "num_citations": 0,
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:R3hNpaxXUhUC"
     },
-    "m0RQNO8AAAAJ:TQgYirikUcIC": {
-      "author_pub_id": "m0RQNO8AAAAJ:TQgYirikUcIC",
+    "m0RQNO8AAAAJ:_Qo2XoVZTnwC": {
+      "author_pub_id": "m0RQNO8AAAAJ:_Qo2XoVZTnwC",
       "bib": {
-        "title": "Multidimensional time–frequency risk spillovers among global energy enterprises: Firm-level evidence from higher-moment connectedness",
-        "author": "R Wu, C Gong, Z Su",
-        "citation": "Energy Economics, 109679, 2026",
-        "journal": "Energy Economics",
+        "title": "Forecasting Bitcoin Futures Prices Under Multiple Uncertainties Using a Hybrid Deep Learning Model",
+        "author": "H Zeng, M Zoynul Abedin, P Hajek, R Wu",
+        "citation": "Journal of Forecasting, 2026",
+        "journal": "Journal of Forecasting",
         "pub_year": "2026"
       },
       "num_citations": 0,
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:TQgYirikUcIC"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=m0RQNO8AAAAJ&citation_for_view=m0RQNO8AAAAJ:_Qo2XoVZTnwC"
     },
     "m0RQNO8AAAAJ:hC7cP41nSMkC": {
       "author_pub_id": "m0RQNO8AAAAJ:hC7cP41nSMkC",

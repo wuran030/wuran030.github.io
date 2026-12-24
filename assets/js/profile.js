@@ -175,13 +175,17 @@ function el(tag, className, text) {
   return element;
 }
 
+function paperURL(paper) {
+  return paper.doi ? 'https://doi.org/' + paper.doi :
+    paper.id ? scholarLink(paper) : 'https://scholar.google.com/scholar?q=' + encodeURIComponent(paper.title);
+}
+
 function paperItem(paper) {
   const item = el('li', 'paper');
   const body = el('div');
   const heading = el('h3', 'paper-title');
   const link = el('a');
-  link.href = paper.doi ? 'https://doi.org/' + paper.doi :
-    paper.id ? scholarLink(paper) : 'https://scholar.google.com/scholar?q=' + encodeURIComponent(paper.title);
+  link.href = paperURL(paper);
   const end = paper.title.lastIndexOf(' ') + 1;
   const ending = el('span', 'ending', paper.title.slice(end));
   ending.append($('#scholar svg').cloneNode(true));

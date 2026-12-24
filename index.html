@@ -10,10 +10,10 @@
   <meta name="msvalidate.01" content="56D1B3DBCF345410DA9431AFE01788E7">
   <link rel="canonical" href="https://wuran030.github.io/">
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/profile.css?v=3">
+  <link rel="stylesheet" href="assets/css/profile.css?v=4">
   <script defer src="assets/js/publication-data.js"></script>
-  <script defer src="assets/js/world-clock.js"></script>
-  <script defer src="assets/js/profile.js?v=3"></script>
+  <script defer src="assets/js/profile.js?v=4"></script>
+  <script defer src="assets/js/collaborations.js"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Ran Wu","url":"https://wuran030.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"Southeast University"},"sameAs":["https://orcid.org/0009-0008-1436-5736","https://scholar.google.com/citations?user=m0RQNO8AAAAJ"]}
   </script>
@@ -70,16 +70,20 @@
             <p>I now study <strong>AI and sustainable development</strong>, particularly how the expansion of data centers affects electricity demand and carbon emissions.</p>
           </div>
         </div>
-        <figure class="world" aria-label="Interactive world clock">
+        <figure class="world" aria-label="Coauthor network by country">
           <div class="atlas">
-            <img src="images/world.svg" width="840" height="450" alt="World map with Nanjing, China highlighted">
-            <svg viewBox="0 0 840 450" aria-hidden="true" class="routes"></svg>
-            <div class="cities" role="group" aria-label="Choose a city to see its local time"></div>
+            <img src="images/world.svg" width="840" height="450" alt="">
+            <svg viewBox="0 0 840 450" aria-hidden="true" class="routes">
+              <g id="connections"></g>
+              <g id="markers"></g>
+            </svg>
+            <div class="countries" role="group" aria-label="Select a country to explore coauthors"></div>
           </div>
           <figcaption hidden>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
-            <span id="clock-city">Nanjing</span>
-            <time id="clock-time"></time>
+            <span>Coauthor network</span>
+            <select id="country" aria-label="Browse coauthors by country">
+              <option value="" disabled selected>Choose country</option>
+            </select>
             <button type="button" id="motion" aria-label="Pause map animation">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6v12m6-12v12" stroke-width="2.5"/>
@@ -88,6 +92,17 @@
             </button>
           </figcaption>
         </figure>
+        <dialog id="collaborators" aria-labelledby="country-name" aria-describedby="affiliation-note">
+          <div class="country-heading">
+            <p class="eyebrow">Coauthor network</p>
+            <h2 id="country-name"></h2>
+            <button type="button" id="close-country" aria-label="Close coauthor list" autofocus>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+            </button>
+            <p id="affiliation-note">Each coauthor is listed under one affiliation from a joint paper.</p>
+          </div>
+          <div id="coauthor-list"></div>
+        </dialog>
         <div class="interests">
           <h3 class="eyebrow">Research interests</h3>
           <ul>
@@ -187,6 +202,7 @@
           <p><strong>MSc in Logistics Engineering and Management</strong><span>Southeast University, Nanjing</span>
             <span>Advised by <a href="https://em.seu.edu.cn/2021/1231/c29343a396272/page.htm">Chao Huang</a></span>
           </p>
+          <p><strong>Bachelor of Economics in Finance</strong><span>Jinling College, Nanjing University</span></p>
           <h3>Research projects</h3>
           <p>I have contributed to projects funded by the National Natural Science Foundation of China and major projects of the Jiangsu Provincial Social Science Foundation.</p>
           <h3>Work experience</h3>

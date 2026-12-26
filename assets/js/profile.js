@@ -56,6 +56,8 @@ $('.slide-controls').hidden = false;
 const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const authorName = /^(?:R\.?|Ran)\s+Wu$/i;
 const splitAuthors = authors => authors.split(/,\s*|\s+and\s+/).map(name => name.trim());
+const anor = new Set(['annalsofoperationsresearch', 'annoperres', 'anor']);
+const bylineKey = authors => splitAuthors(authors).map(normalize).join(',');
 const byYear = (a,b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title, 'en');
 const journals = new Set(bibliography.abs3.map(normalize));
 const byId = new Map(bibliography.snapshot.papers.map(p => [p.id, p]));
@@ -67,9 +69,9 @@ const feedHosts = [
 const orcid = '0009-0008-1436-5736';
 let scholar = bibliography.snapshot;
 let crossref = {papers:[]};
+let affiliations = {papers:[]};
 let papers = [];
 let previewSize = 10;
-let filter = 'all';
 let expanded = false;
 
 function scholarLink(paper) {
@@ -111,6 +113,22 @@ function parseCrossref(data) {
   return data;
 }
 
+function parseAffiliations(data) {
+  if (data?.orcid !== orcid || !Array.isArray(data.papers)) return null;
+  for (const row of data.papers) {
+    if (!row || typeof row.title !== 'string' || typeof row.byline !== 'string' ||
+        typeof row.doi !== 'string' || !/^10\.\d{4,9}\/\S+$/.test(row.doi) ||
+        !Array.isArray(row.authors) || row.authors.length !== splitAuthors(row.byline).length) return null;
+    for (const a of row.authors) {
+      if (a === null) continue;
+      if (![a.name, a.institution, a.country].every(v => typeof v === 'string' && v.trim()) ||
+          !/^[A-Z]{2}$/.test(a.country) || !Number.isFinite(a.lat) || !Number.isFinite(a.lon) ||
+          Math.abs(a.lat) > 90 || Math.abs(a.lon) > 180) return null;
+    }
+  }
+  return data;
+}
+
 function featuredFirst(items) {
   // The same paper can be a sole-authored work, an ESI paper and a journal pick.
   const highlights = new Set();
@@ -138,21 +156,30 @@ function loadList() {
   const seenDois = new Set();
   // Preserve Scholar IDs and annotations, even once a supplemental article is indexed.
   const doiByTitle = new Map(crossref.papers.map(p => [normalize(p.title), p.doi]));
+  const directory = new Map(affiliations.papers.map(row => [normalize(row.title), row]));
   for (const paper of [...scholar.papers, ...bibliography.additional, ...crossref.papers]) {
     const key = normalize(paper.title) || paper.id;
-    const doi = paper.doi || doiByTitle.get(key);
+    const names = splitAuthors(paper.authors);
+    const firstAuthor = authorName.test(names[0]);
+    const isAnor = anor.has(normalize(paper.journal));
+    if (!firstAuthor && !(isAnor && names.some(name => authorName.test(name)))) continue;
+
+    let doi = paper.doi || doiByTitle.get(key);
+    const record = directory.get(key);
+    const matched = record && (!doi || doi.toLowerCase() === record.doi) &&
+      bylineKey(paper.authors) === bylineKey(record.byline);
+    if (matched) doi = record.doi;
     if (unique.has(key) || (doi && seenDois.has(doi.toLowerCase()))) continue;
     if (doi) seenDois.add(doi.toLowerCase());
-    const journal = paper.journal === 'GLOBAL NEST JOURNAL' ? 'Global NEST Journal' : paper.journal;
+    const journal = isAnor ? 'Annals of Operations Research' : paper.journal;
     const originalId = byTitle.get(key)?.id;
     const hasLabel = ids => ids.includes(paper.id) || ids.includes(originalId);
     const highlyCited = hasLabel(bibliography.esi);
     const hot = hasLabel(bibliography.hot);
     const esi = highlyCited || hot;
-    const names = splitAuthors(paper.authors);
-    const firstAuthor = authorName.test(names[0]);
     const solo = firstAuthor && names.length === 1;
     unique.set(key, {...paper, doi, journal, esi, highlyCited, hot, firstAuthor, solo,
+      affiliations: matched ? record.authors : null,
       abs:journals.has(normalize(journal))});
   }
   const {ordered, featuredCount} = featuredFirst(unique.values());
@@ -166,6 +193,7 @@ function loadList() {
   $('#stamp').textContent = secondary === primary ? 'Scholar & Crossref · ' + primary :
     'Scholar · ' + primary + (secondary ? ' · Crossref · ' + secondary : '');
   render();
+  document.dispatchEvent(new Event('publicationschange'));
 }
 
 function el(tag, className, text) {
@@ -220,7 +248,6 @@ function paperItem(paper) {
 function render() {
   const query = $('#query').value.toLowerCase().trim().split(/\s+/);
   const filtered = papers.filter(paper => {
-    if (filter !== 'all' && !paper[filter]) return false;
     const words = [paper.title, paper.journal, paper.authors.replace(/\bR\.? Wu\b/g, 'Ran Wu'), paper.year, paper.doi].join(' ').toLowerCase();
     return query.every(word => words.includes(word));
   });
@@ -235,18 +262,15 @@ function render() {
   $('#more').setAttribute('aria-expanded', String(expanded));
 }
 
-function changeFilter(value) {
-  filter = value;
+function searchPapers() {
   expanded = false;
-  $$('.filters button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
   render();
 }
-for (const button of $$('.filters button')) button.onclick = () => changeFilter(button.dataset.filter);
-$('#query').oninput = () => changeFilter(filter);
+$('#query').oninput = searchPapers;
 $('#sort').onchange = render;
 $('#clear').onclick = () => {
   $('#query').value = '';
-  changeFilter('all');
+  searchPapers();
   $('#query').focus();
 };
 $('#more').onclick = () => {
@@ -290,3 +314,4 @@ async function refresh(file, cacheKey, current, parse, apply) {
 }
 refresh('gs_data.json', 'scholar-v1-' + bibliography.profile, scholar, parseFeed, data => { scholar = data; });
 refresh('crossref.json', 'crossref-v1-' + orcid, crossref, parseCrossref, data => { crossref = data; });
+refresh('affiliations.json', 'affiliations-v1-' + orcid, affiliations, parseAffiliations, data => { affiliations = data; });

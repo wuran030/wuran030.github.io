@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - google_scholar_crawler/**
+      - assets/js/publication-data.js
       - .github/workflows/google_scholar_crawler.yaml
   schedule:
     # Refresh the publication list and citation counts four times a day.
@@ -37,13 +38,13 @@ jobs:
           if [[ -n "$head" ]]; then
             git fetch --depth=1 origin refs/heads/google-scholar-stats:refs/remotes/origin/google-scholar-stats
             mkdir -p google_scholar_crawler/results
-            for file in gs_data.json gs_data_shieldsio.json crossref.json; do
+            for file in gs_data.json gs_data_shieldsio.json crossref.json affiliations.json; do
               if git cat-file -e "origin/google-scholar-stats:$file" 2>/dev/null; then
                 git show "origin/google-scholar-stats:$file" > "google_scholar_crawler/results/$file"
               fi
             done
           fi
-      - name: Validate and refresh Scholar and ORCID-matched Crossref records
+      - name: Validate and refresh publications and coauthor affiliations
         working-directory: google_scholar_crawler
         env:
           GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID || 'm0RQNO8AAAAJ' }}
@@ -64,9 +65,11 @@ jobs:
             parent=(-p origin/google-scholar-stats)
           fi
           git --work-tree=google_scholar_crawler/results add -- gs_data.json gs_data_shieldsio.json
-          if [[ -f google_scholar_crawler/results/crossref.json ]]; then
-            git --work-tree=google_scholar_crawler/results add -- crossref.json
-          fi
+          for file in crossref.json affiliations.json; do
+            if [[ -f "google_scholar_crawler/results/$file" ]]; then
+              git --work-tree=google_scholar_crawler/results add -- "$file"
+            fi
+          done
           tree=$(git write-tree)
           if [[ ${#parent[@]} -gt 0 && "$tree" == "$(git rev-parse origin/google-scholar-stats^{tree})" ]]; then
             echo "Publication feeds unchanged."

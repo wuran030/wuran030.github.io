@@ -217,7 +217,8 @@ def sync(scholar_id, output, fetch=fetch_page, fetch_crossref=fetch_crossref):
     # Never replace Scholar IDs, citation metrics or timestamps with Crossref data.
     path = output / "crossref.json"
     try:
-        papers = crossref_papers(fetch_crossref())
+        message = fetch_crossref()
+        papers = crossref_papers(message)
         if path.exists():
             previous = json.loads(path.read_text(encoding="utf-8"))
             if previous["orcid"] == ORCID and len(papers) < 0.8 * len(previous["papers"]):
@@ -230,7 +231,12 @@ def sync(scholar_id, output, fetch=fetch_page, fetch_crossref=fetch_crossref):
     write_json(path, {"orcid": ORCID, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                       "papers": papers})
     print(f"Synced {len(papers)} ORCID-matched journal articles from Crossref")
+    return message["items"]
 
 
 if __name__ == "__main__":
-    sync(os.environ["GOOGLE_SCHOLAR_ID"], Path(__file__).parent / "results")
+    from network import update_network
+
+    output = Path(__file__).parent / "results"
+    items = sync(os.environ["GOOGLE_SCHOLAR_ID"], output)
+    update_network(output, items or [], ORCID, write_json)

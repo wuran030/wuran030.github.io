@@ -1,6 +1,6 @@
 {
   "orcid": "0009-0008-1436-5736",
-  "updated": "2026-12-29T07:07:16+00:00",
+  "updated": "2026-12-29T19:58:03+00:00",
   "papers": [
     {
       "title": "European Union Allowance price forecasting with Multidimensional Uncertainties: A TCN‐iTransformer Approach for Interval Estimation",
@@ -38,18 +38,18 @@
       "journal": "Risk Management"
     },
     {
-      "title": "Forecasting Real Estate Investment Trusts Index with Deep Learning Framework",
-      "doi": "10.1007/s10614-026-11537-y",
-      "authors": "R Wu, MA Rahman, MZ Abedin, H Zeng",
-      "year": "2026",
-      "journal": "Computational Economics"
-    },
-    {
       "title": "Adjustment strategies and chaos in duopoly supply chains: The impacts of carbon trading markets and emission reduction policies",
       "doi": "10.1016/j.iref.2024.103482",
       "authors": "R Wu, M Li, F Liu, H Zeng, X Cong",
       "year": "2024",
       "journal": "International Review of Economics & Finance"
+    },
+    {
+      "title": "Forecasting Real Estate Investment Trusts Index with Deep Learning Framework",
+      "doi": "10.1007/s10614-026-11537-y",
+      "authors": "R Wu, MA Rahman, MZ Abedin, H Zeng",
+      "year": "2026",
+      "journal": "Computational Economics"
     },
     {
       "title": "From ethics to efficiency: Understanding the interconnected dynamics of ESG performance, financial efficiency, and cash holdings in China",

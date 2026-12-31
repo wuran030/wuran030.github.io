@@ -1,6 +1,6 @@
 {
   "orcid": "0009-0008-1436-5736",
-  "updated": "2026-12-31T06:21:34+00:00",
+  "updated": "2026-12-31T19:51:15+00:00",
   "papers": [
     {
       "title": "European Union Allowance price forecasting with Multidimensional Uncertainties: A TCN‐iTransformer Approach for Interval Estimation",
@@ -59,18 +59,18 @@
       "journal": "Finance Research Letters"
     },
     {
-      "title": "Multidimensional time–frequency risk spillovers among global energy enterprises: Firm-level evidence from higher-moment connectedness",
-      "doi": "10.1016/j.eneco.2026.109679",
-      "authors": "R Wu, C Gong, Z Su",
-      "year": "2026",
-      "journal": "Energy Economics"
-    },
-    {
       "title": "How economic policy uncertainty affects common prosperity in China? The mediating role of green finance and the moderating role of low-carbon technology",
       "doi": "10.1016/j.frl.2024.105701",
       "authors": "Y Sun, L Zhou, D Wang, K Jin, Q Wu, R Wu",
       "year": "2024",
       "journal": "Finance Research Letters"
+    },
+    {
+      "title": "Multidimensional time–frequency risk spillovers among global energy enterprises: Firm-level evidence from higher-moment connectedness",
+      "doi": "10.1016/j.eneco.2026.109679",
+      "authors": "R Wu, C Gong, Z Su",
+      "year": "2026",
+      "journal": "Energy Economics"
     },
     {
       "title": "Impact of carbon emissions, green energy, artificial intelligence and high-tech policy uncertainty on China’s financial market",
